@@ -1,0 +1,36 @@
+name: AI Job Alert Pipeline
+
+on:
+  schedule:
+    # Runs 3 times daily at 08:00, 13:00, and 18:00 CET (GitHub Actions uses UTC)
+    - cron: '0 7,12,17 * * *'
+  # Allows you to trigger a manual test run anytime from the GitHub UI
+  workflow_dispatch:
+
+jobs:
+  run-job-alerts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Make Maven Wrapper executable
+        run: chmod +x mvnw
+
+      - name: Run AI Job Alert Pipeline
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: ./mvnw -B spring-boot:run
