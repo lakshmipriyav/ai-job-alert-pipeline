@@ -1,0 +1,2 @@
+ALTER TABLE seen_jobs
+    ALTER COLUMN job_id TYPE TEXT;
