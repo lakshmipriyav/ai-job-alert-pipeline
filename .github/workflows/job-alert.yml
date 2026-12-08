@@ -2,8 +2,9 @@ name: AI Job Alert Pipeline
 
 on:
   schedule:
+    - cron: '*/15 * * * *'
     # Runs 3 times daily at 08:00, 13:00, and 18:00 CET (GitHub Actions uses UTC)
-    - cron: '17 7,12,17 * * *'
+    #- cron: '17 7,12,17 * * *'
   # Allows you to trigger a manual test run anytime from the GitHub UI
   workflow_dispatch:
 
